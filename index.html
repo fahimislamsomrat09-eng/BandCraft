@@ -418,10 +418,10 @@ body.fb > footer{background:transparent;border-top:1px solid var(--fb-line);colo
 </style>
 <style id="color-grade">
 /* ===== Color grade: three switchable themes (html[data-cg]) ===== */
-html[data-cg="cool"]{color-scheme:light;--a:#1e3a5f;--ah:#0f2a4a;--at:#1e3a5f;--pale:#e8eff7;--bg:#f1f5f9;--surf:#ffffff;--surf2:#f1f5f9;--surf3:#e2e8f0;--ink:#0f172a;--muted:#526071;--line:#e2e8f0;--line2:#cbd5e1;--on:#ffffff;--hero:linear-gradient(135deg,#0b1f3a,#16355c 55%,#0f766e);--cover:linear-gradient(135deg,#16355c,#1f6f8b 60%,#7fc4c0);--ok:#0f766e;--okp:#e3f4f1;--okf:#0f766e;--onokf:#fff;--warn:#9a5207;--warnp:#fdf3dc;--pur:#55479a;--purp:#eceaf7;--ring:rgba(30,58,95,.18);--head:rgba(241,245,249,.9);--logo:#16355c;--shadow:rgba(15,23,42,.08);--toast:#0f172a;--ai:#6D4FD6;--onai:#FFFFFF;--airgb:109,79,214}
+html[data-cg="cool"]{--c-pale:#e8eff7;--c-bg:#f1f5f9;--c-ink:#0f172a;--c-muted:#526071;--c-line:#e2e8f0;color-scheme:light;--a:#1e3a5f;--ah:#0f2a4a;--at:#1e3a5f;--pale:#e8eff7;--bg:#f1f5f9;--surf:#ffffff;--surf2:#f1f5f9;--surf3:#e2e8f0;--ink:#0f172a;--muted:#526071;--line:#e2e8f0;--line2:#cbd5e1;--on:#ffffff;--hero:linear-gradient(135deg,#0b1f3a,#16355c 55%,#0f766e);--cover:linear-gradient(135deg,#16355c,#1f6f8b 60%,#7fc4c0);--ok:#0f766e;--okp:#e3f4f1;--okf:#0f766e;--onokf:#fff;--warn:#9a5207;--warnp:#fdf3dc;--pur:#55479a;--purp:#eceaf7;--ring:rgba(30,58,95,.18);--head:rgba(241,245,249,.9);--logo:#16355c;--shadow:rgba(15,23,42,.08);--toast:#0f172a;--ai:#6D4FD6;--onai:#FFFFFF;--airgb:109,79,214}
 
 :root{--fb-blue:var(--a);--fb-blue-h:var(--ah);--fb-pale:var(--pale);--fb-bg:var(--bg);--fb-text:var(--ink);--fb-muted:var(--muted);--fb-line:var(--line2);--fb-hover:var(--surf3)}
-.bp{--blue:var(--a);--blue-dark:var(--ah);--pale:var(--pale);--bg:var(--bg);--ink:var(--ink);--muted:var(--muted);--line:var(--line);--green:var(--ok);--green-pale:var(--okp);--orange:var(--warn);--orange-pale:var(--warnp);--purple:var(--pur);--purple-pale:var(--purp)}
+.bp{--blue:var(--a);--blue-dark:var(--ah);--pale:var(--c-pale);--bg:var(--c-bg);--ink:var(--c-ink);--muted:var(--c-muted);--line:var(--c-line);--green:var(--ok);--green-pale:var(--okp);--orange:var(--warn);--orange-pale:var(--warnp);--purple:var(--pur);--purple-pale:var(--purp)}
 body.fb{background:var(--bg);color:var(--ink)}
 
 /* surfaces */
@@ -470,7 +470,7 @@ body.fb{background:var(--bg);color:var(--ink)}
 .bp .btn:hover{box-shadow:0 4px 12px var(--shadow)}
 .bp .nav button.active{box-shadow:0 4px 12px var(--shadow)}
 .bp .progress span{background:var(--ok)}
-.bp .tq .opt.sel{background:var(--pale);border-color:var(--a)}
+.bp .tq .opt.sel,.bp .tq .opt.sel:hover{background:var(--pale);border-color:var(--a);box-shadow:0 0 0 1px var(--a);font-weight:600}
 .bp .tq .opt.ok,.bp .tbtn.done{background:var(--okp)}
 .bp .tq .opt.bad{background:rgba(220,38,38,.12);border-color:rgba(220,38,38,.4)}
 .bp .opt-bad{color:#e5484d}
@@ -493,7 +493,7 @@ img,video{filter:saturate(.96) contrast(1.02)}
 .fb-feed button.bg-slate-800{background-color:var(--surf3);color:var(--ink)}
 .fb-feed button.bg-slate-800:hover,.fb-feed button.hover\:bg-slate-900:hover{background-color:var(--line2)}
 /* dark theme */
-html[data-cg="dark"]{color-scheme:dark;--a:#38BDF8;--ah:#7DD3FC;--at:#38BDF8;--pale:rgba(56,189,248,.12);--bg:#0B1120;--surf:#1E293B;--surf2:#162033;--surf3:#2A3A52;--ink:#F1F5F9;--muted:#94A3B8;--line:#334155;--line2:#3F4E66;--on:#0B1120;--hero:linear-gradient(135deg,#0B1120,#1E293B 55%,#164E63);--cover:linear-gradient(135deg,#1E293B,#164E63 60%,#38BDF8);--ok:#4ADE80;--okp:rgba(74,222,128,.12);--okf:#15803D;--onokf:#FFFFFF;--warn:#FBBF24;--warnp:rgba(251,191,36,.12);--pur:#A78BFA;--purp:rgba(167,139,250,.12);--ring:rgba(56,189,248,.3);--head:rgba(11,17,32,.88);--logo:#38BDF8;--shadow:rgba(0,0,0,.5);--toast:#2A3A52;--ai:#A78BFA;--onai:#0B1120;--airgb:167,139,250}
+html[data-cg="dark"]{--c-pale:rgba(56,189,248,.12);--c-bg:#0B1120;--c-ink:#F1F5F9;--c-muted:#94A3B8;--c-line:#334155;color-scheme:dark;--a:#38BDF8;--ah:#7DD3FC;--at:#38BDF8;--pale:rgba(56,189,248,.12);--bg:#0B1120;--surf:#1E293B;--surf2:#162033;--surf3:#2A3A52;--ink:#F1F5F9;--muted:#94A3B8;--line:#334155;--line2:#3F4E66;--on:#0B1120;--hero:linear-gradient(135deg,#0B1120,#1E293B 55%,#164E63);--cover:linear-gradient(135deg,#1E293B,#164E63 60%,#38BDF8);--ok:#4ADE80;--okp:rgba(74,222,128,.12);--okf:#15803D;--onokf:#FFFFFF;--warn:#FBBF24;--warnp:rgba(251,191,36,.12);--pur:#A78BFA;--purp:rgba(167,139,250,.12);--ring:rgba(56,189,248,.3);--head:rgba(11,17,32,.88);--logo:#38BDF8;--shadow:rgba(0,0,0,.5);--toast:#2A3A52;--ai:#A78BFA;--onai:#0B1120;--airgb:167,139,250}
 html[data-cg="dark"] .bg-slate-50,html[data-cg="dark"] .bg-slate-100,html[data-cg="dark"] .bg-gray-50,html[data-cg="dark"] .bg-gray-100,html[data-cg="dark"] .bg-blue-50,html[data-cg="dark"] .bg-blue-100,html[data-cg="dark"] .bg-indigo-50,html[data-cg="dark"] .bg-indigo-100,html[data-cg="dark"] .bg-emerald-50,html[data-cg="dark"] .bg-emerald-100,html[data-cg="dark"] .bg-green-50,html[data-cg="dark"] .bg-green-100,html[data-cg="dark"] .bg-amber-50,html[data-cg="dark"] .bg-amber-100,html[data-cg="dark"] .bg-yellow-50,html[data-cg="dark"] .bg-yellow-100,html[data-cg="dark"] .bg-orange-50,html[data-cg="dark"] .bg-orange-100,html[data-cg="dark"] .bg-red-50,html[data-cg="dark"] .bg-red-100,html[data-cg="dark"] .bg-rose-50,html[data-cg="dark"] .bg-rose-100,html[data-cg="dark"] .bg-purple-50,html[data-cg="dark"] .bg-purple-100,html[data-cg="dark"] .bg-violet-50,html[data-cg="dark"] .bg-violet-100,html[data-cg="dark"] .bg-teal-50,html[data-cg="dark"] .bg-teal-100,html[data-cg="dark"] .bg-sky-50,html[data-cg="dark"] .bg-sky-100,html[data-cg="dark"] .bg-cyan-50,html[data-cg="dark"] .bg-cyan-100,html[data-cg="dark"] .bg-pink-50,html[data-cg="dark"] .bg-pink-100{background-color:var(--surf2)}
 html[data-cg="dark"] .bg-white{background-color:var(--surf)}
 html[data-cg="dark"] .border-slate-100,html[data-cg="dark"] .border-slate-200,html[data-cg="dark"] .border-slate-300,html[data-cg="dark"] .border-gray-100,html[data-cg="dark"] .border-gray-200,html[data-cg="dark"] .border-gray-300,html[data-cg="dark"] .border-blue-100,html[data-cg="dark"] .border-blue-200,html[data-cg="dark"] .border-blue-300,html[data-cg="dark"] .border-indigo-100,html[data-cg="dark"] .border-indigo-200,html[data-cg="dark"] .border-indigo-300,html[data-cg="dark"] .border-emerald-100,html[data-cg="dark"] .border-emerald-200,html[data-cg="dark"] .border-emerald-300,html[data-cg="dark"] .border-green-100,html[data-cg="dark"] .border-green-200,html[data-cg="dark"] .border-green-300,html[data-cg="dark"] .border-amber-100,html[data-cg="dark"] .border-amber-200,html[data-cg="dark"] .border-amber-300,html[data-cg="dark"] .border-yellow-100,html[data-cg="dark"] .border-yellow-200,html[data-cg="dark"] .border-yellow-300,html[data-cg="dark"] .border-orange-100,html[data-cg="dark"] .border-orange-200,html[data-cg="dark"] .border-orange-300,html[data-cg="dark"] .border-red-100,html[data-cg="dark"] .border-red-200,html[data-cg="dark"] .border-red-300,html[data-cg="dark"] .border-rose-100,html[data-cg="dark"] .border-rose-200,html[data-cg="dark"] .border-rose-300,html[data-cg="dark"] .border-purple-100,html[data-cg="dark"] .border-purple-200,html[data-cg="dark"] .border-purple-300,html[data-cg="dark"] .border-violet-100,html[data-cg="dark"] .border-violet-200,html[data-cg="dark"] .border-violet-300,html[data-cg="dark"] .border-teal-100,html[data-cg="dark"] .border-teal-200,html[data-cg="dark"] .border-teal-300,html[data-cg="dark"] .border-sky-100,html[data-cg="dark"] .border-sky-200,html[data-cg="dark"] .border-sky-300,html[data-cg="dark"] .border-cyan-100,html[data-cg="dark"] .border-cyan-200,html[data-cg="dark"] .border-cyan-300,html[data-cg="dark"] .border-pink-100,html[data-cg="dark"] .border-pink-200,html[data-cg="dark"] .border-pink-300{border-color:var(--line2)}
@@ -13312,7 +13312,7 @@ be in on|be involved in||
 be into|like||
 be not on|be unacceptable||
 be off|be bad (of food)||
-be on|be at the top of one�s game, performing very well||
+be on|be at the top of one s game, performing very well||
 be on about|mean, try to say||
 be onto|pursue, be aware of someone's true nature||
 be out|be absent from a place||
@@ -13589,7 +13589,7 @@ cast round for|try to find something||
 cast up|if the sea casts something up, the sea carries it somewhere and leaves it there|He was searching for objects that had been cast up by the tides.|
 catch at|to reach out and try to get hold of something||
 catch out|same as catch|He asked her casual questions to see if he could catch her out.|
-catch up in|become involved, often against one�s will||
+catch up in|become involved, often against one s will||
 catch up with|to begin to have an effect on someone|The police will catch up with you sooner or later.|
 cater for|to provide people with everything they want or need|Football fans are well catered for.|
 cater to|to provide people with something they want or need, especially something unusual or special|There are more and more TV shows catering to young male audiences.|
@@ -13928,7 +13928,7 @@ drag up|to start talking about something when it is not necessary, usually somet
 draw away|to move away from a person or place||
 draw back|to move away from someone|They heard the sound of a bolt being drawn back.|
 draw down|to reduce an amount of money by using it|Some firms have dealt with the problem by drawing down their cash reserves.|
-draw even|equalize one�s competitive position||
+draw even|equalize one s competitive position||
 draw in|to arrive in a place|We do not want to get drawn into a long and expensive conflict.|
 draw into|to arrive in a place|We do not want to get drawn into a long and expensive conflict.|
 draw off|to take some of the liquid out of something||
