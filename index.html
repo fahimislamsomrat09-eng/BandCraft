@@ -3530,7 +3530,8 @@
                   Today</button>
               </div>
             </div>
-            <div id="checklistCompletionMessage" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-800"
+            <div id="checklistCompletionMessage"
+              class="hidden rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-800"
               role="status" aria-live="polite">🎉 Congratulations! You completed today’s study routine.</div>
             <div id="checklistContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
           </div>
@@ -5378,9 +5379,15 @@
                 <strong id="readingTimerDisplay" class="tag" style="font-size:16px;margin-left:auto">60:00</strong>
               </div>
               <div class="grid2" style="margin-top:10px">
-                <div class="tile"><b>Section 1</b><p class="small muted">Easiest passage or first set of shorter texts</p></div>
-                <div class="tile"><b>Section 2</b><p class="small muted">Medium difficulty passage or mixed texts</p></div>
-                <div class="tile"><b>Section 3</b><p class="small muted">Hardest Academic passage or final longer text</p></div>
+                <div class="tile"><b>Section 1</b>
+                  <p class="small muted">Easiest passage or first set of shorter texts</p>
+                </div>
+                <div class="tile"><b>Section 2</b>
+                  <p class="small muted">Medium difficulty passage or mixed texts</p>
+                </div>
+                <div class="tile"><b>Section 3</b>
+                  <p class="small muted">Hardest Academic passage or final longer text</p>
+                </div>
               </div>
               <div class="row stretch" style="margin-top:10px">
                 <select id="passagePick" onchange="loadPassage()">
@@ -5900,10 +5907,10 @@
         <span class="text-base leading-none mb-0.5">🎙️</span>
         <span>AI Speaking</span>
       </button>
-      <button type="button" id="mobileMoreBtn" class="mobile-nav-btn mobile-more-btn"
-        aria-haspopup="dialog" aria-controls="mobileMoreOverlay" aria-expanded="false">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <button type="button" id="mobileMoreBtn" class="mobile-nav-btn mobile-more-btn" aria-haspopup="dialog"
+        aria-controls="mobileMoreOverlay" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" aria-hidden="true">
           <path d="M4 6h16M4 12h16M4 18h16" />
         </svg>
         <span>More</span>
@@ -8678,7 +8685,8 @@ Please generate:
           <div id="legacyAiLab" style="display:none">
             <div class="card">
               <h2>🤖 AI Test Lab</h2>
-              <p class="muted">Generate IELTS practice and feedback with the BandCraft AI Coach when Gemini access is configured. No Gemini API key is needed.</p>
+              <p class="muted">Generate IELTS practice and feedback with the BandCraft AI Coach when Gemini access is
+                configured. No Gemini API key is needed.</p>
               <div class="row stretch">
                 <select id="aiSkill">
                   <option value="reading">📖 Reading test</option>
@@ -131988,16 +131996,28 @@ zymurgyN
  <select id="lvlFilter"><option value="">Any level (A1–C2)</option>${LV.map(l => `<option>${l}</option>`).join('')}</select>
  <select id="letFilter"><option value="">Any first letter</option>${'abcdefghijklmnopqrstuvwxyz'.split('').map(l => `<option value="${l}">${l.toUpperCase()}</option>`).join('')}</select>
  <select id="mstFilter"><option value="">All words</option><option value="new">Not mastered yet</option><option value="done">Mastered only</option></select>
+ <button class="btn ghost sm" id="vocabBookmarksOnly" type="button" aria-pressed="false">☆ Bookmarks (0)</button>
  <button class="btn ghost sm" id="lexReset" style="flex:0 0 auto">Reset</button></div>
  <p class="small muted" style="margin:0">Topic words carry hand-checked part of speech, CEFR level and meaning. The rest of the index is tagged automatically: its level is an estimate (≈) and its part of speech is a best guess. Press <b>📖 Define</b> on any word to load the real dictionary entry.</p>`);
       $('topicFilter').closest('.row').style.flexWrap = 'wrap';
       let shown = 40, lastKey = '';
+      const savedVocab = get('vocab_bookmarks', []);
+      const vocabBookmarks = new Set(Array.isArray(savedVocab) ? savedVocab : []);
+      let showVocabBookmarks = false;
+      function updateVocabBookmarkButton() {
+        const button = $('vocabBookmarksOnly');
+        button.setAttribute('aria-pressed', String(showVocabBookmarks));
+        button.textContent = `${showVocabBookmarks ? '★' : '☆'} Bookmarks (${vocabBookmarks.size})`;
+        button.classList.toggle('secondary', showVocabBookmarks);
+        button.classList.toggle('ghost', !showVocabBookmarks);
+      }
       function matches() {
         const q = ($('wordSearch').value || '').trim().toLowerCase(), cat = $('topicFilter').value, pos = $('posFilter').value, lv = $('lvlFilter').value, let_ = $('letFilter').value, ms = $('mstFilter').value;
         const L = new Set(learned);
         const r0 = [], r1 = [], r2 = [], r3 = [];
         for (let i = 0; i < entries.length; i++) {
           const x = entries[i];
+          if (showVocabBookmarks && !vocabBookmarks.has(x.w)) continue;
           if (pos && x.p !== pos) continue;
           if (lv && x.l !== lv) continue;
           if (let_ && x.w[0] !== let_) continue;
@@ -132017,14 +132037,16 @@ zymurgyN
         const arr = matches(), L = new Set(learned);
         const page = arr.slice(0, shown);
         const nCore = arr.reduce((s, x) => s + x.core, 0);
+        updateVocabBookmarkButton();
         $('wordList').innerHTML = `<h3>${fmt(arr.length)} matching words <span class="small muted" style="font-weight:500">of ${fmt(TOTAL)} · ${fmt(nCore)} with meanings</span></h3>` +
           (page.map(x => {
             const lvTag = x.core ? `<span class="lvl">${x.l}</span>` : `<span class="lvl est" title="Estimated from word length — press Define to check">≈${x.l}</span>`;
+            const isBookmarked = vocabBookmarks.has(x.w);
             return `<div class="word" data-w="${esc(x.w)}"><div style="min-width:0;flex:1"><b>${esc(x.w)}</b> <span class="tag">${POSN[x.p] || x.p}</span> ${lvTag}${x.c ? ` <span class="tag purple">${esc(x.c)}</span>` : ''}
       ${x.m ? `<small>${esc(x.m)}</small>` : '<small>Press “Define” to load the meaning, pronunciation and examples.</small>'}
       ${x.e ? `<small style="color:#374151;font-style:italic">“${esc(x.e)}”</small>` : ''}
       <div class="defbox" style="display:none"></div></div>
-      <div class="row" style="flex-shrink:0;justify-content:flex-end"><button class="btn ghost sm" data-act="def">📖 Define</button><button class="btn ghost sm" data-act="g">🔍 Google ↗</button><button class="btn sm ${L.has(x.w) ? 'secondary' : 'ghost'}" data-act="learn">${L.has(x.w) ? '✓ Mastered' : '+ Learn'}</button></div></div>`
+      <div class="row" style="flex-shrink:0;justify-content:flex-end"><button class="btn sm ${isBookmarked ? 'secondary' : 'ghost'}" data-act="bookmark" aria-label="${isBookmarked ? 'Remove bookmark' : 'Bookmark'} ${esc(x.w)}" aria-pressed="${isBookmarked}">${isBookmarked ? '★ Saved' : '☆ Bookmark'}</button><button class="btn ghost sm" data-act="def">📖 Define</button><button class="btn ghost sm" data-act="g">🔍 Google ↗</button><button class="btn sm ${L.has(x.w) ? 'secondary' : 'ghost'}" data-act="learn">${L.has(x.w) ? '✓ Mastered' : '+ Learn'}</button></div></div>`
           }).join('') ||
             `<p class="muted">No word in the bank matches. Try fewer letters or clear the filters, or <a href="#" id="lexGoogle">search “${esc($('wordSearch').value)}” on Google ↗</a>.</p>`) +
           (arr.length > shown ? `<div style="text-align:center;margin-top:12px"><button class="btn secondary" id="lexMore">Show 40 more (${fmt(arr.length - shown)} left)</button></div>` : '');
@@ -132058,12 +132080,22 @@ zymurgyN
         if (b.dataset.act === 'def') define(w, row.querySelector('.defbox'));
         if (b.dataset.act === 'g') searchWordOnGoogle(w, 'ielts');
         if (b.dataset.act === 'learn') { toggleLearn(w) }
+        if (b.dataset.act === 'bookmark') {
+          if (vocabBookmarks.has(w)) vocabBookmarks.delete(w);
+          else vocabBookmarks.add(w);
+          put('vocab_bookmarks', Array.from(vocabBookmarks));
+          renderLex();
+        }
+      };
+      $('vocabBookmarksOnly').onclick = () => {
+        showVocabBookmarks = !showVocabBookmarks;
+        renderLex();
       };
       let tm;
       $('wordSearch').oninput = () => { clearTimeout(tm); tm = setTimeout(() => renderLex(), 140) };
       $('wordSearch').onkeydown = e => { if (e.key === 'Enter') { clearTimeout(tm); renderLex() } };
       ['topicFilter', 'posFilter', 'lvlFilter', 'letFilter', 'mstFilter'].forEach(id => $(id).onchange = () => renderLex());
-      $('lexReset').onclick = () => { $('wordSearch').value = '';['topicFilter', 'posFilter', 'lvlFilter', 'letFilter', 'mstFilter'].forEach(id => $(id).value = ''); renderLex() };
+      $('lexReset').onclick = () => { $('wordSearch').value = '';['topicFilter', 'posFilter', 'lvlFilter', 'letFilter', 'mstFilter'].forEach(id => $(id).value = ''); showVocabBookmarks = false; renderLex() };
       /* page heading */
       const h2 = document.querySelector('#vocab h2'); if (h2) h2.textContent = '📚 Vocabulary Bank · ' + fmt(TOTAL) + ' words + Google Search';
       renderLex();
